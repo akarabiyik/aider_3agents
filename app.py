@@ -21,7 +21,44 @@ def create_app(db_path=None):
 
     @app.get('/')
     def index():
-        return render_template('index.html', etkinlikler=servis.listele(app.config['DB_PATH']))
+        etkinlikler = servis.listele(app.config['DB_PATH'])
+        return render_template(
+            'index.html',
+            etkinlikler=etkinlikler,
+            csrf_token=session['csrf_token'],
+        )
+
+    @app.post('/basvur')
+    def basvur():
+        etkinlik_id = request.form.get('etkinlik_id', '')
+        ogrenci_no = request.form.get('ogrenci_no', '')
+
+        try:
+            servis.basvur(app.config['DB_PATH'], etkinlik_id, ogrenci_no)
+        except ValueError as exc:
+            flash(str(exc))
+        else:
+            flash('Başvurunuz alındı.')
+
+        return redirect(url_for('index'), code=303)
+
+    @app.post('/iptal')
+    def iptal():
+        etkinlik_id = request.form.get('etkinlik_id', '')
+        ogrenci_no = request.form.get('ogrenci_no', '')
+
+        try:
+            iptal_edildi = servis.iptal(app.config['DB_PATH'], etkinlik_id, ogrenci_no)
+        except ValueError as exc:
+            flash(str(exc))
+        else:
+            if iptal_edildi:
+                flash('Başvurunuz iptal edildi; kontenjan açıldı.')
+            else:
+                flash('İptal edilecek aktif başvuru bulunamadı.')
+
+        return redirect(url_for('index'), code=303)
+
     return app
 
 if __name__ == '__main__':
