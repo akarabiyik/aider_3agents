@@ -1,0 +1,6 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kampüs Etkinlikleri</title><link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}"></head><body>
+<header><strong>KAMPÜS <b>/ ETKİNLİK</b></strong><span>Konya Teknik Üniversitesi · Ders uygulaması</span></header><main>
+<div class="eyebrow">Birlikte öğren, birlikte üret</div><h1>Bir sonraki etkinliğinde<br>yerini al.</h1><p class="lead">Atölyeler ve öğrenci buluşmaları. Bu uygulama örnek verilerle yürütülen bir yazılım geliştirme çalışmasıdır.</p>
+{% for message in get_flashed_messages() %}<div class="notice" role="status">{{ message }}</div>{% endfor %}
+<div class="grid">{% for e in etkinlikler %}<article class="card"><div class="date">{{ e.tarih }}</div><h2>{{ e.ad }}</h2><div class="count">{{ e.kapasite }} kişilik</div><p>Başvuru özelliği bu projeye ajan rolleriyle eklenecek.</p></article>{% endfor %}</div>
+<footer>Yalnız örnek öğrenci numaraları kullanın. Resmî başvuru hizmeti değildir. · Başlangıç sürümü</footer></main></body></html>

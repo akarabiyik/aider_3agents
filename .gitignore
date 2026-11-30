@@ -1,0 +1,4 @@
+__pycache__/
+veriler/*.db
+.aider*
+.env
